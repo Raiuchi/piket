@@ -583,6 +583,177 @@
   /* Keep the gauge readable without repainting blurred SVG layers every frame. */
   .gaugeWrap,.gaugeWrap svg,.g-fg,.g-bezel,.g-bg{filter:none!important}
   .gps.live .dot{animation:none}
+  /* Compact cab instruments */
+  :root{
+    --dim:#bcb9c0;--dim2:#aaa6af;--steel:#e6e5e9;--line:#ffffff1a;
+    --panel:#151517;--panel2:#222225;--cab-edge:#303034;--cab-red:#ff5464;
+  }
+  body{background:#070708;color:#faf9fa}
+  .hero{margin-bottom:9px;padding:8px 16px;background:linear-gradient(112deg,#161618,#0c0c0e 55%,#300d14);border-color:#651821}
+  .hero::after{display:none}
+  .hero::before{opacity:.6;transform:translateX(7%)}
+  .wm{gap:9px}
+  .wm .t span{display:none}
+  .wm .t b{letter-spacing:.16em;font-size:17px}
+  .wm .emblem{width:42px;height:34px;border-radius:10px;box-shadow:none}
+  .telemetry{flex-direction:row;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;max-width:60%}
+  .gps,.sat{font-size:11px;letter-spacing:0;padding:5px 8px;min-height:26px;background:#101012;border-color:#393336}
+  .gps:not(.live):not(.weak):not(.dead){color:#c3bfc4}
+  .board{gap:8px;margin-bottom:8px}
+  .board .seg,.board .peregon{background:#151922;border:1px solid #2b303b;box-shadow:none;border-radius:13px}
+  .board .seg{padding:3px}
+  .board .seg button{height:36px;padding:0 12px;border-radius:9px}
+  .board .seg button.on{background:#a91f32;border:0;box-shadow:inset 0 1px #ffffff30}
+  .board .peregon{height:44px;text-align:left}
+  .board .peregon .lp{font-size:9px;color:#a8b4c6}
+  .instruments{
+    display:grid;grid-template-columns:minmax(0,2.1fr) minmax(94px,1fr);
+    gap:6px 12px;align-items:stretch;margin:8px 0;
+  }
+  .instruments .gaugeWrap{
+    width:100%;max-width:284px;margin:auto;border-radius:50%;container-type:inline-size;
+    background:radial-gradient(circle,#24191c,#0d0d0f 46%,#222124 48%,#080809 65%,#30272a 70%);
+    box-shadow:0 6px 18px #0006,inset 0 1px 2px #fff4;
+  }
+  .gaugeWrap::before{background:none}
+  .gaugeWrap .g-center{background:radial-gradient(circle at 50% 20%,#2b2427,#101012 75%)}
+  .gaugeWrap .g-center .sv{font-size:40px;font-size:min(19cqw,58px);letter-spacing:-.04em;font-weight:800;text-shadow:none}
+  .g-center .su{color:#d9d4d7;margin-top:3px;letter-spacing:.18em}
+  .g-center .g-limit{margin-top:3px;padding:1px 6px}
+  .g-center .g-limit .lv{font-size:13px}
+  .gaugeWrap .g-labelSecondary{fill:#cdc7cb;opacity:1}
+  .gaugeWrap .g-bezel{stroke-width:1.5}
+  .gaugeWrap .g-bg{stroke:#252326}
+  .instruments .odo{
+    display:grid;grid-template-rows:repeat(3,1fr);align-items:stretch;
+    margin:3px 0;padding:0 10px;background:linear-gradient(150deg,#24181b,#141416 52%);
+    border:1px solid #393034;border-radius:16px;box-shadow:inset 0 2px #be2337;
+  }
+  .odo::before{display:none}
+  .odo .blk{display:flex;align-items:baseline;justify-content:flex-end;gap:7px;padding:0;align-self:center}
+  .odo .blk+.blk{border-left:0;position:relative}
+  .odo .blk+.blk::before{content:"";position:absolute;top:-.7em;width:100%;height:1px;background:#ffffff1a}
+  .odo .blk .v{font-size:clamp(26px,8.6vw,42px);line-height:1;color:#faf9fa;text-shadow:none}
+  .odo .blk .u{font-size:11px;width:19px;text-align:left;margin:0;color:#d4c8cb;letter-spacing:.05em;font-weight:700}
+  .fix-source,.instruments .trav{font-size:11px;line-height:1.35;color:#bbb6bd;text-align:center;margin:0}
+  .fix-source{display:flex;gap:6px;justify-content:center;align-items:center}
+  .fix-source .conf-dots{margin:0;gap:2px}
+  .fix-source .src.dr{color:var(--amber)}
+  .instruments .trav .num{color:#faf9fa;white-space:nowrap;font-weight:700}
+  .trip-health{padding:7px 10px;margin-top:6px;border-radius:12px}
+  .trip-health .th-copy span{font-size:11px;color:#c3ccd9}
+  .trip-console{padding:0;margin:10px 0 12px;gap:7px;background:none;border:0;box-shadow:none;overflow:visible}
+  .trip-console::before{display:none}
+  .tc-title{padding:0 1px}
+  .tc-title>b{color:#c3ccda;font-size:11px}
+  .tc-track{font:700 12px var(--sans);padding:6px 10px;white-space:normal}
+  .tc-card,.tc-card.schedule,.tc-card.restriction:not(.danger){padding:9px;background:#141922;border-color:#2b3340;border-radius:15px;min-height:65px}
+  .tc-card.wide{gap:6px}
+  .tc-kicker,.tc-order-label{font-size:9px;color:#b5c1d1;letter-spacing:.095em}
+  .tc-order-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .tc-order-cell,.tc-order-cell.next{padding:1px 7px 2px;background:none;border:none;border-radius:0}
+  .tc-order-cell:first-child{padding-left:0}
+  .tc-order-cell.next{border-left:1px solid #343c49;padding-right:0;padding-left:12px}
+  .tc-order-line .tc-speed{font-size:28px;font-variant-numeric:tabular-nums}
+  .tc-order-cell .tc-order-name,.tc-copy b{font-size:12px;white-space:normal;overflow-wrap:anywhere;display:block}
+  .tc-order-cell .tc-order-mark,.tc-copy span{font-size:11px;white-space:normal;color:#b2bdcf}
+  .tc-main{width:100%;gap:5px}
+  .tc-empty .tc-speed,.tc-empty .next .tc-speed{color:#bcc6d4}
+
+  .tc-card .tc-arrow{color:#a5b0c1}
+  .timing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timing-grid>*{min-width:0}
+  .timing-grid .premium-field b{white-space:normal;overflow-wrap:anywhere}
+  @media(max-width:365px){
+    .timing-grid .premium-field{grid-column:1/-1}
+  }
+  .trip-console{margin:6px 0 8px;gap:6px}
+  .tc-card.wide.tc-empty .tc-order-line{display:none}
+  .tc-card.wide .tc-kicker{color:#ff8490}
+  .tc-card .tc-main{display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px}
+  .tc-main .tc-copy{grid-column:1/-1;grid-row:2}
+  .tc-main .tc-arrow{grid-column:2;grid-row:1;line-height:1}
+  .tc-main .tc-speed,.tc-card.schedule .tc-main>b{font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .tc-card.schedule .tc-main>b{color:#fff}
+  .tc-card.restriction:not(.tc-empty) .tc-copy span{color:#ffcd83;font-weight:700}
+  .tc-card.tc-empty .tc-main .tc-speed{display:none}
+  .tc-card.tc-empty .tc-main .tc-copy{grid-row:1;grid-column:1}
+  .tc-card .tc-speed small{font-size:10px;color:#c5bec2}
+  .tc-card .tc-copy span,.tc-order-cell .tc-order-mark{font-size:12px}
+  .tc-track{min-height:40px;border-color:#503039;background:#251317;color:#ffb1b8}
+  .tc-title>b{color:#ebe7e9;letter-spacing:.1em}
+  .tc-title>b::before,.sec-h h2::before{content:"";display:inline-block;width:3px;height:1em;background:var(--cab-red);margin-right:8px;vertical-align:-.1em;border-radius:3px}
+  .tc-order-cell.next{border-color:#373437}
+  .tc-card,.tc-card.schedule,.tc-card.restriction:not(.danger),.card,.item,.hint,.premium-field,.sheet,.pp-card,.confirmBox,.schedule-leg:not(.live),.srRow:not(.srHit){
+    background:linear-gradient(135deg,#1b1a1d,#111113);border-color:var(--cab-edge);box-shadow:inset 0 1px #ffffff06;
+  }
+  .board .seg,.board .peregon,.lb,.pp-option:not(.on),.screen-mode:not(.on){background:#171719;border-color:var(--cab-edge)}
+  .trip-health{background:#131315}
+  .trip-health.bad{background:linear-gradient(105deg,#291216,#151214)}
+  .tc-kicker,.tc-order-label,.tc-copy span,.tc-order-cell .tc-order-mark,.trip-health .th-copy span{color:#c6c1c6}
+  .tc-card .tc-arrow,.premium-field .pf-arrow{color:#ff6977}
+  .tc-card.restriction.danger{background:#300e14;border-color:#ec394b}
+  .tc-order-grid .next .tc-order-mark{color:#ffd27a}
+  .tc-card:active,.tc-card.schedule:active,.tc-card.restriction:active{border-color:#e44c5c}
+  #v-set .card{padding:12px!important;margin-bottom:10px}
+  #v-set .speed-ref-entry{padding:0!important;background:linear-gradient(112deg,#351117,#121214 78%)!important;border-color:#8c2836!important;animation:none}
+  #v-set .speed-ref-entry .row{padding:13px!important}
+  #v-set .speed-ref-entry .row::after{display:none}
+  #v-set .ref-kicker{color:#ff8490;font-weight:800}
+  #v-set .row{padding-block:10px}
+  #v-set .row:first-child{padding-top:2px}
+  #v-set .row:last-child{padding-bottom:2px}
+  #v-set .row .d{color:#bdb9be;font-size:12px}
+  .screen-modes{display:grid;grid-template-columns:repeat(3,1fr)}
+  .screen-mode{padding:7px 3px;min-height:42px}
+  .screen-mode.on{background:#44121c;border-color:#b63849}
+  .update-frequency,.stepper{background:#101012;border-color:#373337}
+  .routeCard{padding:12px;min-height:56px;margin-bottom:8px}
+  #speedListBox .routeCard{background:linear-gradient(110deg,#271217,#141416 70%);border-color:#48262e}
+  #speedListBox .routeCard.train-sapsan{background:linear-gradient(110deg,#242426,#121214);border-color:#49464a}
+  @media(max-width:365px){
+    .instruments{gap:5px 7px}
+    .instruments .odo{padding-inline:6px}
+    .odo .blk{gap:4px}
+    .gps,.sat{padding:4px 6px;font-size:10px}
+    .wm .emblem{width:34px;height:30px}
+    .wm .t b{font-size:15px}
+    .trip-console{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tc-card.wide,.tc-title{grid-column:1/-1}
+    .tc-card:not(.wide){grid-column:auto}
+    .tc-card .tc-main{grid-template-columns:minmax(0,1fr)}
+    .tc-card.schedule .tc-main>b{font-size:18px}
+  }
+  .view.pad{padding-top:10px}
+  .sec-h h2{font-size:24px;letter-spacing:-.03em}
+  .sec-h .count{font-size:13px;background:#212631;color:#dce5f2;padding:4px 10px;border-radius:9px}
+  .card,.item,.hint{border-radius:16px}
+  .row .t{font-weight:700}
+  .row .d{color:#b2bdcb;line-height:1.45}
+  .sw.on,.btn.primary,.add-fab{background:linear-gradient(#de3649,#b8162c);box-shadow:inset 0 1px #ffffff2b,0 5px 12px #0003;border-color:#e54859}
+  .empty{padding:clamp(38px,10vh,100px) 12px}
+  .empty .ico{opacity:1;margin:0 auto 18px}
+  .empty b{font-size:20px;letter-spacing:-.02em}
+  .empty p{color:#acb8c9;font-size:14px;line-height:1.55}
+  .app ~ .nav,body .nav{bottom:calc(8px + env(safe-area-inset-bottom));padding:5px;gap:4px;border:1px solid #ffffff24;background:#181c24f5!important;box-shadow:0 6px 24px #0008!important;border-radius:19px}
+  .nav::before{background:#151517}
+  body .nav button,body .nav button:not(.on):is(:hover,:active,:focus){background-color:transparent!important;border-radius:14px;gap:2px;padding:5px;color:#b5bfce!important}
+  body .nav button.on{background-color:#99192a!important;border-color:#d3394b}
+  body .nav button.on svg{color:#fff!important}
+  body .nav button:not(.on) :is(span,svg){color:#b5bfce!important;-webkit-text-fill-color:#b5bfce!important}
+  button:focus-visible{outline:2px solid #f89ca7;outline-offset:2px}
+  @media(max-width:365px){
+    .wm .t span{display:none}
+    .board .seg button{padding:0 8px}
+    .board .peregon{padding:0 8px}
+    .tc-card.schedule .tc-main,.tc-card.restriction .tc-main{flex-wrap:wrap}
+    .tc-copy{flex:1 1 74px}
+    .tc-arrow{display:none}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .view.on{animation:panelIn .22s ease-out}
+    @keyframes panelIn{from{transform:translateY(4px);opacity:.85}to{transform:none;opacity:1}}
+  }
   </style>
 </head>
 <body>
@@ -644,6 +815,7 @@
       </button>
     </div>
 
+    <div class="instruments">
     <div class="gaugeWrap" id="gaugeWrap">
       <svg viewBox="0 0 200 200">
         <defs>
@@ -748,8 +920,7 @@
       <div class="g-center">
         <div class="sv num" id="spdVal">0</div><div class="su">КМ/Ч</div>
         <div class="g-limit" id="gLimit" style="display:none"><span class="lv num" id="limVal">—</span><span class="lu">доп.</span></div>
-        <div class="src" id="spdSrc">GPS не активен</div>
-        <div class="conf-dots" id="confDots"><span></span><span></span><span></span><span></span></div>
+
       </div>
     </div>
 
@@ -758,7 +929,12 @@
       <div class="blk"><div class="v num" id="oPk">—</div><div class="u">ПК</div></div>
       <div class="blk"><div class="v num" id="oM">—</div><div class="u">М</div></div>
     </div>
-    <div class="trav">пройдено от калибровки: <span class="num" id="oTrav">0 м</span></div>
+      <div class="fix-source">
+        <div class="conf-dots" id="confDots"><span></span><span></span><span></span><span></span></div>
+        <div class="src" id="spdSrc">GPS не активен</div>
+      </div>
+      <div class="trav">От калибровки <span class="num" id="oTrav">0 м</span></div>
+    </div>
     <div class="trav" id="autoCalWarn" style="display:none;color:#f5a623;font-weight:600">⚠ Позиция определена автоматически — проверь и поправь при возможности</div>
     <div class="zone-hint" id="zoneHint"><span class="zh-dot"></span><span id="zoneHintText">Частая зона помех GPS</span></div>
     <div class="trip-health" id="tripHealth" role="status" aria-live="polite"><i class="th-dot"></i><span class="th-copy"><b id="tripHealthTitle">Проверка перед стартом</b><span id="tripHealthDetail">Откалибруйся — затем проверю готовность GPS.</span></span></div>
@@ -3068,7 +3244,10 @@ window.addEventListener("unhandledrejection",function(e){
 
   function renderList(){ var box=$("#listBox"),arr=state.restrictions.slice(); $("#listCount").textContent=arr.length;
     $("#wipeCard").style.display=arr.length?"block":"none";
-    if(!arr.length){ box.innerHTML='<div class="empty"><div class="ico">⬡</div><b>Список пуст</b><p>Добавь предупреждения с бланка:<br>перегон, км/пк, скорость, срок.</p></div>'; return; }
+    if(!arr.length){
+      box.innerHTML='<div class="empty"><div class="ico" aria-hidden="true"><svg width="112" height="84" viewBox="0 0 112 84" fill="none" stroke-width="2" stroke-linecap="round"><path stroke="#485569" d="M37 33h38M31 41h50M23 52h66M14 66h84M5 81h102"/><path stroke="#bdcbdc" stroke-width="3" d="M47 24 20 80M65 24l27 56"/><circle cx="56" cy="21" r="18" fill="#171c26" stroke="#ff5869"/><path stroke="#fff" d="M48 21h16M56 13v16"/></svg></div><b>Список пуст</b><p>Добавь ограничение с бланка.<br>Укажи перегон, км, пикет, скорость и срок.</p></div>';
+      return;
+    }
     var up=!state.calib||!dirDown(), trackPos=currentTrackMeters(),pos=trackPos!=null?trackPos:rt.posM;
     arr.sort(function(a,b){
       if(pos!=null){ var ta=trackPos!=null?restrictionTrackRange(a,trackPos):null,tb=trackPos!=null?restrictionTrackRange(b,trackPos):null,da=Math.abs((ta?ta.start:metersOf(a.km,a.pk))-pos),db=Math.abs((tb?tb.start:metersOf(b.km,b.pk))-pos); return da-db; }
